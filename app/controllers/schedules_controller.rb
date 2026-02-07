@@ -2,4 +2,31 @@ class SchedulesController < ApplicationController
   def index
     @schedules = Schedule.order(:start_date)
   end
+
+  def show
+    @schedule = Schedule.find(params[:id])
+  end
+
+  def new
+    @schedule = Schedule.new
+  end
+
+  def create
+    @schedule = Schedule.new(schedule_params)
+    if @schedule.save
+      redirect_to schedules_path, notice: "予定を作成しました"
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  private
+  def schedule_params
+    params.require(:schedule).permit(
+      :title,
+      :memo,
+      :start_date, 
+      :finish_date, 
+      :all_day)
+  end
 end
