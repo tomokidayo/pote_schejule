@@ -7,6 +7,19 @@ class SchedulesController < ApplicationController
     @schedule = Schedule.find(params[:id])
   end
 
+  def edit
+    @schedule = Schedule.find(params[:id])
+  end
+
+  def update
+    @schedule = Schedule.find(params[:id])
+    if @schedule.update(schedule_params)
+      redirect_to schedule_path(@schedule), notice: "予定を更新しました"
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   def new
     @schedule = Schedule.new
   end
