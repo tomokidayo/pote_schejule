@@ -1,0 +1,12 @@
+<h1>スケジュール新規作成</h1>
+
+<%= form_with model: @schedule do |f| %>
+  <div>
+    <%= f.label :title, "タイトル" %><br>
+    <%= f.text_field :title %>
+  </div>
+
+  <div>
+    <%= f.submit "作成" %>
+  </div>
+<% end %>
