@@ -1,4 +1,6 @@
 class Schedule < ApplicationRecord
+  scope :active, -> { where(deleted_at: nil) }
+
   validates :title, presence: true, length: { maximum: 20 }
   validates :start_date, presence: true
   validates :finish_date, presence: true

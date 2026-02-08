@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_02_05_104759) do
+ActiveRecord::Schema[7.2].define(version: 2026_02_07_074955) do
   create_table "schedules", force: :cascade do |t|
     t.string "title", limit: 20, null: false
     t.text "memo"
@@ -19,5 +19,6 @@ ActiveRecord::Schema[7.2].define(version: 2026_02_05_104759) do
     t.boolean "all_day", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "deleted_at"
   end
 end

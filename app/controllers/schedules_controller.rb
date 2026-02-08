@@ -1,14 +1,14 @@
 class SchedulesController < ApplicationController
   def index
-    @schedules = Schedule.order(:start_date)
+    @schedules = Schedule.active.order(:start_date)
   end
 
   def show
-    @schedule = Schedule.find(params[:id])
+    @schedule = Schedule.active.find(params[:id])
   end
 
   def edit
-    @schedule = Schedule.find(params[:id])
+    @schedule = Schedule.active.find(params[:id])
   end
 
   def update
@@ -32,6 +32,13 @@ class SchedulesController < ApplicationController
       render :new, status: :unprocessable_entity
     end
   end
+
+  def destroy
+    schedule = Schedule.find(params[:id])
+    schedule.update(deleted_at: Time.current)
+    redirect_to schedules_path, notice: "予定を削除しました"
+  end
+  
 
   private
   def schedule_params
