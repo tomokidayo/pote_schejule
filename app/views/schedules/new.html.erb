@@ -1,36 +1,13 @@
-<h1>予定の新規作成</h1>
+<div class="page">
+  <div class="form-card">
+    <h1 class="form-title">予定の新規作成</h1>
 
-<%= render "errors", object: @schedule %>
+    <%= render "errors", object: @schedule %>
 
-<%= form_with model: @schedule, local: true do |f| %>
-  <div>
-    <%= f.label :title, "タイトル" %><br>
-    <%= f.text_field :title %>
+    <%= render "form", schedule: @schedule, submit_label: "登録" %>
+
+    <div class="form-actions">
+      <%= link_to "一覧に戻る", schedules_path, class: "btn-primary" %>
+    </div>
   </div>
-
-  <div>
-    <%= f.label :start_date, "開始日" %><br>
-    <%= f.date_field :start_date %>
-  </div>
-
-  <div>
-    <%= f.label :finish_date, "終了日" %><br>
-    <%= f.date_field :finish_date %>
-  </div>
-
-  <div>
-    <%= f.label :all_day, "終日" %>
-    <%= f.check_box :all_day %>
-  </div>
-
-  <div>
-    <%= f.label :memo, "メモ" %><br>
-    <%= f.text_area :memo %>
-  </div>
-
-  <div>
-    <%= f.submit "登録" %>
-  </div>
-<% end %>
-
-<%= link_to "一覧に戻る", schedules_path %>
+</div>

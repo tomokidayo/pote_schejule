@@ -1,41 +1,32 @@
 <%= form_with model: schedule, local: true do |f| %>
 
-  <% if @schedule.errors.any? %>
-    <div class="error-messages">
-      <ul>
-        <% @schedule.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
-
-  <div>
-    <%= f.label :title, "タイトル" %><br>
-    <%= f.text_field :title %>
+  <div class="form-group">
+    <%= f.label :title, "タイトル" %>
+    <%= f.text_field :title, class: "input" %>
   </div>
 
-  <div>
-    <%= f.label :start_date, "開始日" %><br>
-    <%= f.date_field :start_date %>
+  <div class="form-group">
+    <%= f.label :start_date, "開始日" %>
+    <%= f.date_field :start_date, class: "input" %>
   </div>
 
-  <div>
-    <%= f.label :finish_date, "終了日" %><br>
-    <%= f.date_field :finish_date %>
+  <div class="form-group">
+    <%= f.label :finish_date, "終了日" %>
+    <%= f.date_field :finish_date, class: "input" %>
   </div>
 
-  <div>
-    <%= f.label :all_day, "終日" %>
+  <div class="form-group checkbox">
     <%= f.check_box :all_day %>
+    <%= f.label :all_day, "終日" %>
   </div>
 
-  <div>
-    <%= f.label :memo, "メモ" %><br>
-    <%= f.text_area :memo %>
+  <div class="form-group">
+    <%= f.label :memo, "メモ" %>
+    <%= f.text_area :memo, rows: 4, class: "input" %>
   </div>
 
-  <div>
-    <%= f.submit "保存" %>
+  <div class="form-submit">
+    <%= f.submit submit_label || "保存", class: "btn-primary" %>
   </div>
+
 <% end %>

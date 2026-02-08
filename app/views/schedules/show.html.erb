@@ -1,31 +1,34 @@
-<h1>予定詳細</h1>
+<div class="page">
+  <div class="detail-card">
+    <h1 class="detail-title"><%= @schedule.title %></h1>
 
-<p>
-  <strong>タイトル：</strong>
-  <%= @schedule.title %>
-</p>
+    <div class="detail-meta">
+      <div>
+        <span class="label">開始日</span>
+        <span><%= @schedule.start_date.strftime("%Y/%m/%d") %></span>
+      </div>
 
-<p>
-  <strong>開始日：</strong>
-  <%= @schedule.start_date.strftime("%Y/%m/%d") %>
-</p>
+      <div>
+        <span class="label">終了日</span>
+        <span><%= @schedule.finish_date.strftime("%Y/%m/%d") %></span>
+      </div>
 
-<p>
-  <strong>終了日：</strong>
-  <%= @schedule.finish_date.strftime("%Y/%m/%d") %>
-</p>
+      <div>
+        <span class="label">終日</span>
+        <span><%= @schedule.all_day ? "○" : "-" %></span>
+      </div>
+    </div>
 
-<p>
-  <strong>終日：</strong>
-  <%= @schedule.all_day ? "○" : "" %>
-</p>
+    <div class="detail-memo">
+      <span class="label">メモ</span>
+      <div class="memo-box">
+        <%= simple_format(@schedule.memo) %>
+      </div>
+    </div>
 
-<p>
-  <strong>メモ：</strong><br>
-  <%= simple_format(@schedule.memo) %>
-</p>
-
-<hr>
-
-<%= link_to "一覧へ戻る", schedules_path %> |
-<%= link_to "編集", edit_schedule_path(@schedule) %>
+    <div class="detail-actions">
+      <%= link_to "一覧へ戻る", schedules_path, class: "btn-primary" %>
+      <%= link_to "編集", edit_schedule_path(@schedule), class: "btn-primary" %>
+    </div>
+  </div>
+</div>
