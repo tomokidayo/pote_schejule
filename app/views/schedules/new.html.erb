@@ -1,5 +1,7 @@
 <h1>予定の新規作成</h1>
 
+<%= render "errors", object: @schedule %>
+
 <%= form_with model: @schedule, local: true do |f| %>
   <div>
     <%= f.label :title, "タイトル" %><br>

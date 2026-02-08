@@ -1,11 +1,10 @@
 class Schedule < ApplicationRecord
   scope :active, -> { where(deleted_at: nil) }
 
-  validates :title, presence: true, length: { maximum: 20 }
+  validates :title, presence: true, length:{ maximum: 20, message: "20文字以内で入力してください"}
   validates :start_date, presence: true
   validates :finish_date, presence: true
-  validates :memo, length: { maximum: 500 }
-
+  validates :memo, length: { maximum: 500, message: "500文字以内で入力してください" }, allow_blank: true
   validate :finish_date_after_start_date
 
   private

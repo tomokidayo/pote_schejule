@@ -1,9 +1,13 @@
-<h1>予定一覧</h1>
+
+<div class="page">
+<h1 class="page-title">スケジュール管理アプリ</h1>
 
 <p>本日：<%= Time.zone.today.strftime("%Y/%m/%d") %></p>
 <p>予定合計：<%= @schedules.count %>件</p>
 
 <%= link_to "新規作成", new_schedule_path %>
+
+<h2>予定一覧</h2>
 
 <table border="1">
   <thead>
@@ -39,3 +43,5 @@
     <% end %>
   </tbody>
 </table>
+
+</div>
